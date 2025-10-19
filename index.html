@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Makaio — breathe, sip, and rest 💛</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #ffeef2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    button {
+      background: #ffcce0;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffb3d1;
+    }
+
+    .section {
+      margin-top: 1rem;
+      border-top: 1px solid #eee;
+      padding-top: 1rem;
+    }
+
+    .counter {
+      font-size: 2rem;
+      color: #333;
+      margin: 1rem 0;
+    }
+
+    input[type="range"] {
+      width: 80%;
+      margin-top: 0.5rem;
+    }
+
+    .letter-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .letter-popup p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .letter-popup button {
+      float: right;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>❤️ For Makaio — breathe, sip, and rest 💛</h1>
+    <p>I made you a tiny soft corner to help your head feel lighter. Everything here is gentle — no bright flashes, no loud sounds. ♡</p>
+
+    <div class="section">
+      <div class="counter" id="counter">60</div>
+      <p>Inhale softly...<br>
+      Follow 4–2–4 breathing: Inhale 4s · Hold 2s · Exhale 4s. One minute can help ease tension.</p>
+      <button onclick="startSession()">Start 60-second session</button>
+    </div>
+
+    <div class="section">
+      <p>Rain hush (optional)</p>
+      <button onclick="playRain()">Play</button>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5">
+    </div>
+
+    <div class="section">
+      <p>Hydration check:</p>
+      <p>Glasses today: <span id="glasses">0</span>/6</p>
+      <button onclick="addGlass()">+1</button>
+      <button onclick="resetGlasses()">Reset</button>
+    </div>
+
+    <div class="section">
+      <p>A soft letter for you</p>
+      <button onclick="openLetter()">Open letter</button>
+    </div>
+  </div>
+
+  <div class="letter-popup" id="letter">
+    <p>To my sweet Makaio 💖</p>
+    <p>If your head is heavy, let me carry the heavy part: the worrying. You just breathe. I‘m right here, proud of you for taking care of yourself. Your smile is home for me, and I’m cheering for your comfort with every little breath. Drink some water, rest those pretty eyes, and remember: you are so loved — by me, endlessly. 🌷</p>
+    <button onclick="closeLetter()">Close</button>
+  </div>
+
+  <script>
+    let counter = 60;
+    let interval;
+
+    function startSession() {
+      counter = 60;
+      document.getElementById('counter').innerText = counter;
+      clearInterval(interval);
+      interval = setInterval(() => {
+        counter--;
+        document.getElementById('counter').innerText = counter;
+        if (counter <= 0) clearInterval(interval);
+      }, 1000);
+    }
+
+    function playRain() {
+      let audio = new Audio('https://www.soundjay.com/nature/rain-01.mp3');
+      audio.volume = document.getElementById('volume').value;
+      audio.play();
+    }
+
+    document.getElementById('volume').addEventListener('input', function() {
+      // volume control will apply next time Play is pressed
+    });
+
+    let glasses = 0;
+    function addGlass() {
+      if(glasses < 6) glasses++;
+      document.getElementById('glasses').innerText = glasses;
+    }
+
+    function resetGlasses() {
+      glasses = 0;
+      document.getElementById('glasses').innerText = glasses;
+    }
+
+    function openLetter() {
+      document.getElementById('letter').style.display = 'block';
+    }
+
+    function closeLetter() {
+      document.getElementById('letter').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
